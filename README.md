@@ -4,11 +4,21 @@ The production website for [onram AI](https://www.onram.ai), built with the Next
 
 ## Primary routes
 
-- `/` — AI consulting and AI training/workshops
+- `/` — practical AI systems and solutions, standalone in-person workshops, and ongoing advisory
 - `/contact` — enquiry form
 - `/privacy` — privacy policy
 - `/terms` — terms of service
 - `/questionnaire` — permanent redirect to `/contact`
+
+## Positioning and copy
+
+Lead with less admin and clearer decisions for owner-led service businesses. Systems and solutions and standalone in-person workshops are both core offers. Explain the working relationship in simple words: understand, prioritise, build together, train, and support.
+
+The homepage carries the mission, vision, and delivery approach from the ONRAM AI one-pager. Preserve its practical tone. Do not invent client proof, quantified results, or unconfirmed commercial terms. The initial engagement's public price remains omitted pending confirmation of scope, currency, and GST treatment.
+
+Contact links can select `systems`, `workshops`, `advisory`, or `unsure` through the `service` query parameter. Options and accepted API values live in `app/lib/services.ts`; the API also accepts the previous service names for already-open forms.
+
+See [the messaging handover](docs/handovers/2026-09-09-systems-and-workshops.md) for this update's scope and checks.
 
 ## Local development
 

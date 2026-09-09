@@ -1,4 +1,7 @@
 const baseUrl = process.env.CONTACT_TEST_BASE_URL || 'http://127.0.0.1:4173';
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(baseUrl).hostname)) {
+  throw new Error('Contact boundary tests must run against a local server with email disabled.');
+}
 const endpoint = `${baseUrl}/api/send-email`;
 
 const validPayload = {
@@ -78,6 +81,22 @@ const unavailable = await expectStatus('valid submission stops before delivery w
 
 if (!unavailable.body.includes('Email service unavailable')) {
   throw new Error(`Email-disabled check returned an unexpected body: ${unavailable.body}`);
+}
+
+const supportedServices = [
+  'AI Systems & Solutions',
+  'In-person AI Workshops',
+  'Ongoing AI Advisory',
+  'Not sure yet',
+  'AI Training & Workshops',
+];
+
+for (const [index, service] of supportedServices.entries()) {
+  await expectStatus(`${service} is accepted and stops before delivery`, 503, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-forwarded-for': `192.0.2.${index + 1}` },
+    body: JSON.stringify({ ...validPayload, service }),
+  });
 }
 
 console.log('All contact-form boundary tests passed without sending an enquiry.');
