@@ -26,7 +26,7 @@ export default function Home() {
           <div className="hero-copy shell">
             <div className="hero-text">
               <p className="eyebrow">Practical AI for owner-led service businesses</p>
-              <h1 id="hero-title">Less admin.<br />Clearer decisions.</h1>
+              <h1 id="hero-title">Less admin.<br />Better decisions.</h1>
               <p className="hero-intro">We help business owners reduce admin and make better decisions by building simple AI systems and practical solutions.</p>
               <p className="hero-support">We also run in-person workshops to help you and your team use AI with confidence.</p>
               <div className="hero-actions">
