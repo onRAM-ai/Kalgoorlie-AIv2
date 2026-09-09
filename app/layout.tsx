@@ -8,11 +8,11 @@ const googleAnalyticsEnabled = process.env.NODE_ENV === 'production';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.onram.ai'),
   title: {
-    default: 'onram AI | Make more possible',
+    default: 'onram AI | Practical AI systems & in-person workshops',
     template: '%s | onram AI',
   },
-  description: 'Practical AI consulting and hands-on training for owners and managers of service businesses. Formerly Kalgoorlie AI.',
-  keywords: ['AI consulting', 'AI training', 'AI workshops', 'AI for management', 'Kalgoorlie', 'Western Australia'],
+  description: 'Reduce admin and make better decisions with practical AI systems, solutions, and in-person workshops for owner-led service businesses. Formerly Kalgoorlie AI.',
+  keywords: ['AI systems', 'AI consulting', 'in-person AI workshops', 'AI training', 'AI for business owners', 'Kalgoorlie', 'Western Australia'],
   authors: [{ name: 'onram AI' }],
   creator: 'onram AI',
   publisher: 'onram AI',
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     locale: 'en_AU',
     url: 'https://www.onram.ai',
     siteName: 'onram AI',
-    title: 'onram AI | Make more possible',
-    description: 'Practical AI consulting and hands-on training for owners and managers of service businesses.',
+    title: 'onram AI | Less admin. Clearer decisions.',
+    description: 'Practical AI systems and solutions, hands-on advisory, and in-person workshops for business owners and teams.',
   },
   alternates: { canonical: 'https://www.onram.ai' },
 };
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           name: 'onram AI',
           alternateName: 'Kalgoorlie AI',
           url: 'https://www.onram.ai',
-          description: 'Practical AI consulting and AI training for owners and managers of service businesses.',
+          description: 'Practical AI systems and solutions, ongoing advisory, and in-person AI workshops for owner-led service businesses.',
           telephone: '+61 409 913 694',
           areaServed: { '@type': 'AdministrativeArea', name: 'Western Australia' },
           address: {

@@ -10,8 +10,8 @@ export default function Footer() {
           <span className="footer-former">Formerly Kalgoorlie AI</span>
         </div>
         <div className="footer-links">
-          <Link href="/#consulting">Consulting</Link>
-          <Link href="/#training">Training</Link>
+          <Link href="/#consulting">Systems &amp; solutions</Link>
+          <Link href="/#training">In-person workshops</Link>
           <Link href="/#about">About</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
