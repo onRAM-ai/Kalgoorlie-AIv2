@@ -5,7 +5,7 @@ import ContactForm from '../components/ContactForm';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Find the right AI opportunity for your service business with practical consulting, training and workshops from onram AI.',
+  description: 'Find where AI can save time, reduce friction and help your service business run better with onram AI.',
   alternates: { canonical: '/contact' },
   openGraph: { url: '/contact' },
 };
@@ -19,11 +19,12 @@ export default function Contact() {
           <div className="shell contact-grid">
             <div>
               <p className="eyebrow">Your next step</p>
-              <h1 id="contact-title">Find your AI opportunity.</h1>
-              <p>Tell us what you want to improve. We’ll help you identify where AI could make the most useful difference.</p>
+              <h1 id="contact-title">Find where AI can save you time.</h1>
+              <p>Tell us where work feels repetitive, slow or too dependent on you. We’ll help identify the most useful place to start.</p>
               <div className="contact-options">
-                <div><span>01</span><strong>AI Consulting</strong></div>
-                <div><span>02</span><strong>AI Training &amp; Workshops</strong></div>
+                <div><span>01</span><strong>AI Opportunity Review</strong></div>
+                <div><span>02</span><strong>AI Advisory &amp; Solutions</strong></div>
+                <div><span>03</span><strong>AI Training &amp; Workshops</strong></div>
               </div>
             </div>
             <div className="contact-form-card"><ContactForm /></div>

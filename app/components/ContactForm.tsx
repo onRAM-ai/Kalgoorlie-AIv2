@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { sendGAEvent } from '@next/third-parties/google';
+import { CircleCheck } from 'lucide-react';
 
 const googleAnalyticsEnabled = process.env.NODE_ENV === 'production';
 
@@ -33,7 +34,7 @@ export default function ContactForm() {
   };
 
   if (status === 'sent') {
-    return <div className="form-success" role="status"><span aria-hidden="true">✓</span><h2>Thanks. We’ll be in touch.</h2><p>Your message is on its way.</p></div>;
+    return <div className="form-success" role="status"><CircleCheck aria-hidden="true" /><h2>Thanks. We’ll be in touch.</h2><p>Your message is on its way.</p></div>;
   }
 
   return (
@@ -49,7 +50,8 @@ export default function ContactForm() {
       <label>How can we help?
         <select name="service" value={formData.service} onChange={change} required>
           <option value="">Choose one</option>
-          <option>AI Consulting</option>
+          <option>AI Opportunity Review</option>
+          <option>AI Advisory &amp; Solutions</option>
           <option>AI Training &amp; Workshops</option>
         </select>
       </label>

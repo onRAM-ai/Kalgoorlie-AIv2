@@ -13,7 +13,7 @@ const contactSchema = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(254),
   company: z.string().trim().max(150).optional().default(''),
-  service: z.enum(['AI Consulting', 'AI Training & Workshops']),
+  service: z.enum(['AI Opportunity Review', 'AI Advisory & Solutions', 'AI Training & Workshops']),
   message: z.string().trim().min(1).max(4_000),
   website: z.string().max(200).optional().default(''),
 }).strict();

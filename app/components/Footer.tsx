@@ -10,7 +10,7 @@ export default function Footer() {
           <span className="footer-former">Formerly Kalgoorlie AI</span>
         </div>
         <div className="footer-links">
-          <Link href="/#consulting">Consulting</Link>
+          <Link href="/#services">Services</Link>
           <Link href="/#training">Training</Link>
           <Link href="/#about">About</Link>
           <Link href="/privacy">Privacy</Link>
@@ -19,7 +19,7 @@ export default function Footer() {
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} onram AI</span>
-        <span>Better Tools. Better Business.</span>
+        <span>Better tools. More capable people. Better business.</span>
       </div>
     </footer>
   );
