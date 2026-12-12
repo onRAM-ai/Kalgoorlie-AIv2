@@ -1,5 +1,6 @@
 'use client';
 
+import { openReview, track } from './events';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import './orbit.css';
@@ -29,7 +30,14 @@ function drawOrbit(c: HTMLCanvasElement | null) {
 
 export default function Home() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const active = chosen ?? 0;
+  const topics = ['quoting', 'inbox', 'reporting'] as const;
+  const review = (entry: string) => '/contact?entry=' + entry + (chosen === null ? '' : '&task=' + topics[chosen]);
+  function select(index: number) {
+    setChosen(index);
+    track('example_selected', { example: topics[index] });
+  }
   const menuRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -70,7 +78,7 @@ export default function Home() {
       <a href="#how-it-works">How it works</a>
       <a href="#about">About</a>
       </nav>
-      <a className="btn" href="#contact">Let’s talk <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <a className="btn" href={review("header")} onClick={e => openReview(e.currentTarget, "header")}>Get a review <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </a>
@@ -85,9 +93,9 @@ export default function Home() {
       <h1>Work on what<br />
       <em>matters most.</em>
       </h1>
-      <p className="lead">We teach you and your team to use AI in your everyday work, so you spend less time on admin and more time running your business.</p>
+      <p className="lead">We teach service teams to use AI on real quotes, emails and reports. Try the AI Opportunity Review to find a first task and see what a person should check.</p>
       <div className="actions">
-      <a className="btn" href="#contact">Talk to Marno <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <a className="btn" href={review("hero")} onClick={e => openReview(e.currentTarget, "hero")}>Start my review <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </a>
@@ -109,17 +117,17 @@ export default function Home() {
       </h2>
       <div className="examples" id="consulting">
       <div className="options" aria-label="Choose an example">
-      <button type="button" aria-controls="job0" aria-current={active === 0 || undefined} onClick={() => setActive(0)}>
+      <button type="button" aria-controls="job0" aria-current={active === 0 || undefined} onClick={() => select(0)}>
       <small>01</small>Quoting<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </button>
-      <button type="button" aria-controls="job1" aria-current={active === 1 || undefined} onClick={() => setActive(1)}>
+      <button type="button" aria-controls="job1" aria-current={active === 1 || undefined} onClick={() => select(1)}>
       <small>02</small>Inbox<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </button>
-      <button type="button" aria-controls="job2" aria-current={active === 2 || undefined} onClick={() => setActive(2)}>
+      <button type="button" aria-controls="job2" aria-current={active === 2 || undefined} onClick={() => select(2)}>
       <small>03</small>Reporting<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
@@ -128,18 +136,21 @@ export default function Home() {
       <div className="stories" aria-live="polite">
       <article id="job0" hidden={active !== 0}>
       <h3>Turn a site visit into a draft quote.</h3>
-      <p>You finish a site visit with a few voice notes, measurements and a supplier email. By the time you sit down to quote, you’re piecing the job back together.</p>
-      <p>Use AI to put the scope and materials into your quote template. It flags missing quantities and exclusions so you can check the details, set the price and send it.</p>
+      <p>Example site note — “Replace two gates. Keep the posts if sound. Customer wants Friday. Still waiting on hinge prices.”</p>
+      <p>The draft lists two gates and flags the post inspection, hinge prices and installation date. The estimator checks those three items before committing to a price or promising Friday.</p>
+      <a className="trial-link" href="/contact?entry=example&amp;task=quoting" onClick={e => openReview(e.currentTarget, "example")}>Review my quoting →</a>
       </article>
       <article id="job1" hidden={active !== 1}>
       <h3>See what needs a decision today.</h3>
       <p>A customer changes a deadline halfway through a long thread. The original request is still sitting at the top of your task list.</p>
       <p>Group the emails by job, pull out the latest commitment and draft a reply. Check the deadline against the original message before you approve it.</p>
+      <a className="trial-link" href="/contact?entry=example&amp;task=inbox" onClick={e => openReview(e.currentTarget, "example")}>Review my inbox →</a>
       </article>
       <article id="job2" hidden={active !== 2}>
       <h3>Write the weekly update once.</h3>
       <p>Every Friday someone copies figures from a spreadsheet, chases updates in email and rewrites last week’s report.</p>
       <p>Start with your usual report format. Use AI to summarise changes, link each figure to its source and list missing updates for the team to confirm.</p>
+      <a className="trial-link" href="/contact?entry=example&amp;task=reporting" onClick={e => openReview(e.currentTarget, "example")}>Review my reporting →</a>
       </article>
       </div>
       </div>
@@ -189,14 +200,14 @@ export default function Home() {
       <p className="label">Let’s talk</p>
       <h2>What’s taking up <em>your time?</em>
       </h2>
-      <p>Tell Marno about one task you’d like to make easier.</p>
+      <p>Get a printable first trial without sharing your details, or ask Marno to review the task with you.</p>
       <div className="actions">
-      <Link className="btn" href="/contact">Send an enquiry ↗</Link>
-      <a className="email" href="tel:+61409913694">Call 0409 913 694 <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <a className="btn" href={review("footer")} onClick={e => openReview(e.currentTarget, "footer")}>Start my review ↗</a>
+      <a className="email" onClick={() => track("phone_click", { entry: "footer" })} href="tel:+61409913694">Call 0409 913 694 <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </a>
-      <a className="email" href="mailto:marno@onram.ai?subject=AI%20training%20enquiry">marno@onram.ai <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <a className="email" onClick={() => track("email_click", { entry: "footer" })} href="mailto:marno@onram.ai?subject=AI%20training%20enquiry">marno@onram.ai <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12h16m-7-7 7 7-7 7"/>
       </svg>
       </a>

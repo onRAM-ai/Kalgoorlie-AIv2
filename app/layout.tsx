@@ -8,7 +8,7 @@ const googleAnalyticsEnabled = process.env.NODE_ENV === 'production';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.onram.ai'),
   title: {
-    default: 'onram AI | Make more possible',
+    default: 'ONRAM AI | Practical AI training & opportunity reviews',
     template: '%s | onram AI',
   },
   description: 'Practical AI consulting and hands-on training for owners and managers of service businesses. Formerly Kalgoorlie AI.',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'en_AU',
     url: 'https://www.onram.ai',
     siteName: 'onram AI',
-    title: 'onram AI | Make more possible',
+    title: 'ONRAM AI | Practical AI training & opportunity reviews',
     description: 'Practical AI consulting and hands-on training for owners and managers of service businesses.',
   },
   alternates: { canonical: 'https://www.onram.ai' },

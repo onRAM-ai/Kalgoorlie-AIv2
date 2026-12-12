@@ -1,37 +1,33 @@
 import type { Metadata } from 'next';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Link from 'next/link';
 import ContactForm from '../components/ContactForm';
+import { entries, tasks, type Task } from '../review-model';
+import '../orbit.css';
+import './review.css';
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Find where AI can save time, reduce friction and help your service business run better with onram AI.',
+  title: 'AI Opportunity Review',
+  description: 'Choose one task and get a printable first trial, a human check and a way to measure it. Ask Marno for help when you’re ready.',
   alternates: { canonical: '/contact' },
-  openGraph: { url: '/contact' },
+  openGraph: { url: '/contact', title: 'AI Opportunity Review | ONRAM AI' },
 };
 
-export default function Contact() {
+export default async function Contact({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { task, entry } = await searchParams;
+  const topic = typeof task === 'string' && Object.hasOwn(tasks, task) ? task as Task : 'other';
+  const from = entries.find(value => value === entry) ?? 'direct';
   return (
-    <>
-      <Navbar />
-      <main className="contact-page" id="main-content">
-        <section className="contact-hero" aria-labelledby="contact-title">
-          <div className="shell contact-grid">
-            <div>
-              <p className="eyebrow">Your next step</p>
-              <h1 id="contact-title">Find where AI can save you time.</h1>
-              <p>Tell us where work feels repetitive, slow or too dependent on you. We’ll help identify the most useful place to start.</p>
-              <div className="contact-options">
-                <div><span>01</span><strong>AI Opportunity Review</strong></div>
-                <div><span>02</span><strong>AI Advisory &amp; Solutions</strong></div>
-                <div><span>03</span><strong>AI Training &amp; Workshops</strong></div>
-              </div>
-            </div>
-            <div className="contact-form-card"><ContactForm /></div>
-          </div>
-        </section>
+    <div className="orbit review">
+      <header>
+        <Link href="/" className="orbit-brand" aria-label="ONRAM AI home"><i className="mark"/><i className="word"/></Link>
+        <Link href="/">← Back to home</Link>
+      </header>
+      <main id="main-content">
+        <ContactForm key={topic + from} initial={topic} entry={from}/>
       </main>
-      <Footer />
-    </>
+      <footer><small>© ONRAM AI 2026</small><div className="legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></footer>
+    </div>
   );
 }

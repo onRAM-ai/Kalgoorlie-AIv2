@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { assess, cadence, entries, owners, sources, tasks } from '../../review-model';
 import { z } from 'zod';
 
 export const runtime = 'nodejs';
@@ -15,6 +17,13 @@ const contactSchema = z.object({
   company: z.string().trim().max(150).optional().default(''),
   service: z.enum(['AI Opportunity Review', 'AI Advisory & Solutions', 'AI Training & Workshops']),
   message: z.string().trim().min(1).max(4_000),
+  requestId: z.string().uuid().optional(),
+  task: z.enum(Object.keys(tasks) as [keyof typeof tasks, ...(keyof typeof tasks)[]]).default('other'),
+  frequency: z.enum(Object.keys(cadence) as [keyof typeof cadence, ...(keyof typeof cadence)[]]).default('unsure'),
+  reviewer: z.enum(Object.keys(owners) as [keyof typeof owners, ...(keyof typeof owners)[]]).default('unsure'),
+  minutes: z.number().int().min(1).max(1440).optional(),
+  entry: z.enum(entries).default('direct'),
+  source: z.enum(sources).default('unknown'),
   website: z.string().max(200).optional().default(''),
 }).strict();
 
@@ -122,18 +131,27 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email service unavailable' }, { status: 503 });
     }
 
-    const text = `Name: ${name}\nEmail: ${email}\nBusiness: ${company || 'Not provided'}\nService: ${service}\n\nMessage:\n${message}`;
-    const html = `<h2>New onram AI website enquiry</h2>
-<p><strong>Service:</strong> ${escapeHtml(service)}</p>
-<p><strong>Name:</strong> ${escapeHtml(name)}</p>
-<p><strong>Email:</strong> ${escapeHtml(email)}</p>
-<p><strong>Business:</strong> ${escapeHtml(company || 'Not provided')}</p>
-<h3>Message</h3>
-<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p>`;
+    const { requestId, task, frequency, reviewer, minutes, entry, source } = parsed.data;
+    const id = requestId ?? randomUUID();
+    const reference = 'ON-' + id.replaceAll('-', '').slice(0, 12).toUpperCase();
+    const plan = assess(parsed.data);
+    const ticket = [reference, task, plan.route.replace(' ', '-'), source, entry].join('/');
+    const lines = [
+      ['Tracker', ticket], ['Service', service], ['Task', plan.name], ['Next step', plan.next],
+      ['Frequency', cadence[frequency]], ['Minutes per run', minutes?.toString() ?? 'Unknown'],
+      ['Baseline', plan.time], ['Reviewer', owners[reviewer]], ['Suggested trial', plan.trial],
+      ['Human check', plan.check], ['Measure', plan.measure],
+      ['Name', name], ['Email', email], ['Business', company || 'Not provided'], ['Message', message],
+    ];
+    const text = lines.map(([label, value]) => label + ': ' + value).join('\n');
+    const html = '<h2>New ONRAM AI enquiry</h2>' + lines.map(([label, value]) =>
+      '<p><strong>' + label + '</strong> ' + escapeHtml(value).replaceAll('\n', '<br>') + '</p>'
+    ).join('');
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
+        'Idempotency-Key': 'onram-review/' + id,
         Authorization: `Bearer ${RESEND_API_KEY!.trim()}`,
         'Content-Type': 'application/json',
       },
@@ -141,7 +159,7 @@ export async function POST(request: NextRequest) {
         from: FROM_EMAIL!.trim(),
         to: [TO_EMAIL!.trim()],
         reply_to: email,
-        subject: `New onram AI enquiry — ${service}`,
+        subject: 'New onram AI enquiry — ' + reference + ' · ' + plan.route + ' · ' + plan.name,
         text,
         html,
       }),
@@ -152,7 +170,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to send email' }, { status: 502 });
     }
 
-    return NextResponse.json({ message: 'Email sent successfully' });
+    return NextResponse.json({ message: 'Email sent successfully', reference });
   } catch (error) {
     console.error('Contact form request failed', error instanceof Error ? error.message : 'Unknown error');
     return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });

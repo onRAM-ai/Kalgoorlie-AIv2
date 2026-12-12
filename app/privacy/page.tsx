@@ -45,14 +45,14 @@ export default function PrivacyPolicy() {
               <li>Name and contact details</li>
               <li>Email address and telephone number when you provide them</li>
               <li>Business information</li>
-              <li>The information included in an enquiry or service conversation</li>
+              <li>The task, timing and review preferences you submit, your enquiry reference, the website button used and a general source category such as referral or event</li>
             </ul>
             <p className="text-text-secondary">
               We collect this information through:
             </p>
             <ul className="list-disc pl-6 text-text-secondary">
               <li>Direct communications with you</li>
-              <li>Our website contact form</li>
+              <li>Our website review and contact form</li>
               <li>Service delivery and direct business communications</li>
             </ul>
           </section>
@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
               We use and disclose your personal information for:
             </p>
             <ul className="list-disc pl-6 text-text-secondary">
-              <li>Providing our services</li>
+              <li>Assessing and following up on enquiries and providing our services</li>
               <li>Communicating about our services</li>
               <li>Marketing (with consent)</li>
               <li>Legal compliance</li>
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
               We use Google Analytics 4 to understand how visitors find and use our website. It measures information such as visitor and session numbers, pages viewed, website interactions, approximate location, browser and device information, and referral source. Google Analytics uses a first-party cookie to distinguish browsers and sessions.
             </p>
             <p className="text-text-secondary mb-4">
-              When the Analytics tag loads, your browser sends information including the page URL and IP address to Google. Google Analytics may use an IP address to provide the service and derive coarse location information, then discards the raw IP address after use. We do not send contact-form names, email addresses, business names, messages or other form contents to Google Analytics.
+              When the Analytics tag loads, your browser sends information including the page URL and IP address to Google. Google Analytics may use an IP address to provide the service and derive coarse location information, then discards the raw IP address after use. We measure example selection, review and contact clicks, form progress, error categories and successful submissions. We do not send contact-form names, email addresses, business names, messages or other form contents to Google Analytics.
             </p>
             <p className="text-text-secondary">
               You can prevent Analytics cookies through your browser settings. For more information, see{' '}

@@ -70,6 +70,24 @@ await expectStatus('honeypot submission is silently accepted', 200, {
   body: JSON.stringify({ ...validPayload, website: 'https://bot.example' }),
 });
 
+for (const [key, value] of Object.entries({
+  minutes: -1, frequency: 'unrecognised', task: 'unknown', reviewer: 'none',
+  entry: 'personal', source: 'free-text', requestId: 'not-an-id',
+})) {
+  await expectStatus('invalid ' + key + ' is rejected', 400, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...validPayload, [key]: value }),
+  });
+}
+
+await expectStatus('review fields reach the disabled delivery boundary', 503, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ ...validPayload, minutes: 30, frequency: 'daily', task: 'quoting',
+    reviewer: 'me', entry: 'hero', source: 'event', requestId: crypto.randomUUID() }),
+});
+
 const unavailable = await expectStatus('valid submission stops before delivery when email is disabled', 503, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
