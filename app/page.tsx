@@ -1,268 +1,221 @@
-import Image from 'next/image';
+'use client';
+
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Check,
-  Clock3,
-  FileSearch,
-  Files,
-  GraduationCap,
-  Lightbulb,
-  Search,
-  Sparkles,
-  Target,
-  UsersRound,
-  Wrench,
-} from 'lucide-react';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import { useEffect, useRef, useState } from 'react';
+import './orbit.css';
 
-const painPoints = [
-  {
-    icon: Clock3,
-    title: 'Repetitive work keeps stealing hours',
-    body: 'Admin, reporting and routine tasks consume time that should be spent leading the business.',
-  },
-  {
-    icon: Files,
-    title: 'Important information is hard to find',
-    body: 'Answers are spread across inboxes, documents and people instead of being available when needed.',
-  },
-  {
-    icon: UsersRound,
-    title: 'Too many decisions come back to you',
-    body: 'Your team needs answers, approvals and direction before everyday work can move forward.',
-  },
-  {
-    icon: Bot,
-    title: 'AI feels like another job to manage',
-    body: 'There are endless tools to assess, but no clear way to know what is useful for your business.',
-  },
-];
-
-const process = [
-  {
-    number: '01',
-    icon: Search,
-    title: 'Find',
-    body: 'Identify the work, decisions and bottlenecks where AI could make the biggest difference.',
-  },
-  {
-    number: '02',
-    icon: Wrench,
-    title: 'Build',
-    body: 'Choose and implement a useful solution that fits the way your business operates.',
-  },
-  {
-    number: '03',
-    icon: UsersRound,
-    title: 'Embed',
-    body: 'Equip your team to use it confidently so the improvement lasts.',
-  },
-];
+function drawOrbit(c: HTMLCanvasElement | null) {
+  if (!c) return;
+  const g=c.getContext('2d'),tau=2*Math.PI;
+  if (!g) return;
+  c.width=c.height=1600
+  g.translate(800,800);g.rotate(-.55)
+  const glow=g.createRadialGradient(0,0,200,0,0,770)
+  glow.addColorStop(0,'#ff470000');glow.addColorStop(.55,'#ff490022');glow.addColorStop(1,'#ff490000')
+  g.fillStyle=glow;g.fillRect(-800,-800,1600,1600)
+  g.globalCompositeOperation='lighter'
+  for(let i=0;i<188;i++){
+   const v=tau*i/188
+   g.beginPath()
+   for(let j=0;j<=720;j++){
+   const u=j*tau/720,b=v+u*2+.45*Math.sin(3*u),a=465+150*Math.cos(b)+45*Math.cos(3*u+v),z=182*Math.sin(b)
+   g.lineTo(a*Math.cos(u),a*Math.sin(u)*.81+z*.67)
+   }
+   g.lineWidth=1.6
+   g.strokeStyle='rgba(255,'+(46+30*Math.cos(v))+',5,'+(.34+.23*Math.sin(v))+')'
+   g.stroke()
+  }
+}
 
 export default function Home() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function close(event: MouseEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuRef.current?.focus();
+      }
+    }
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
   return (
-    <>
-      <Navbar />
+    <div id="top" className="orbit">
+      <header>
+      <a className="orbit-brand" aria-label="ONRAM AI home" href="#top">
+      <i className="mark">
+      </i>
+      <i className="word">
+      </i>
+      </a>
+      <button className="menu" type="button" aria-label="Toggle navigation" aria-controls="nav" ref={menuRef} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <span>
+      </span>
+      <span>
+      </span>
+      </button>
+      <nav aria-label="Main" id="nav" className={open ? "open" : ""}>
+      <a href="#services">What we do</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+      </nav>
+      <a className="btn" href="#contact">Let’s talk <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      
+      </header>
       <main id="main-content">
-        <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="hero-grid shell">
-            <div className="hero-text">
-              <p className="eyebrow">AI solutions for service businesses</p>
-              <h1 id="hero-title">Make your business easier to run.</h1>
-              <p className="hero-intro">
-                Too much time is lost to repetitive admin, searching for information and work that constantly depends on you. We find where AI can remove that friction, implement the right solution and help your team use it confidently.
-              </p>
-              <div className="hero-actions">
-                <Link className="button button-primary" href="/contact">
-                  Find where AI can save me time <ArrowRight aria-hidden="true" />
-                </Link>
-                <a className="text-link text-link-light" href="#how-it-works">
-                  See how it works <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-              <div className="hero-outcomes" aria-label="Outcomes">
-                <div><Clock3 aria-hidden="true" /><span>Less admin</span></div>
-                <div><BarChart3 aria-hidden="true" /><span>Faster answers</span></div>
-                <div><UsersRound aria-hidden="true" /><span>A more capable team</span></div>
-              </div>
-            </div>
-
-            <div className="hero-system" aria-label="From time-consuming work to a better way of working">
-              <div className="system-card system-card-muted">
-                <FileSearch aria-hidden="true" />
-                <div>
-                  <span>The work today</span>
-                  <small>Repetitive tasks. Scattered answers.</small>
-                </div>
-              </div>
-              <div className="system-card system-card-focus">
-                <Sparkles aria-hidden="true" />
-                <div>
-                  <span>Find the opportunity</span>
-                  <small>Focus AI where it can make a real difference.</small>
-                </div>
-              </div>
-              <div className="system-card system-card-result">
-                <BarChart3 aria-hidden="true" />
-                <div>
-                  <span>A better way to work</span>
-                  <small>Less busywork. Faster answers. More capacity.</small>
-                </div>
-              </div>
-              <p className="system-note">Useful solutions.<br />Built around your business.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="pain-section" aria-labelledby="pain-title">
-          <div className="shell">
-            <div className="split-heading">
-              <div>
-                <p className="eyebrow">If this feels familiar</p>
-                <h2 id="pain-title">Your business shouldn&apos;t need you for everything.</h2>
-              </div>
-              <p>
-                When answers, approvals and everyday decisions keep coming back to you, growth creates more pressure—not more freedom.
-              </p>
-            </div>
-            <div className="pain-grid">
-              {painPoints.map(({ icon: Icon, title, body }) => (
-                <article className="pain-item" key={title}>
-                  <Icon aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="opportunity" id="services" aria-labelledby="opportunity-title">
-          <div className="shell opportunity-grid">
-            <div className="opportunity-copy">
-              <p className="eyebrow">The best place to start</p>
-              <h2 id="opportunity-title">Find where AI can create the greatest value.</h2>
-              <p>
-                Before recommending a tool, we look at how your business actually works and identify the opportunities worth pursuing.
-              </p>
-            </div>
-            <article className="review-card">
-              <div className="review-card-topline">
-                <span>AI Opportunity Review</span>
-                <Target aria-hidden="true" />
-              </div>
-              <h3>Know what to improve—and what to ignore.</h3>
-              <p>We examine where time and capacity are being lost, then turn what we find into clear priorities and a sensible next step.</p>
-              <ul>
-                <li><Check aria-hidden="true" /> Identify repetitive work and information bottlenecks</li>
-                <li><Check aria-hidden="true" /> Prioritise the highest-value AI opportunities</li>
-                <li><Check aria-hidden="true" /> Recommend the right solution and next action</li>
-              </ul>
-              <Link className="button button-primary" href="/contact">
-                Start my AI Opportunity Review <ArrowRight aria-hidden="true" />
-              </Link>
-            </article>
-          </div>
-        </section>
-
-        <section className="services" aria-labelledby="services-title">
-          <div className="shell">
-            <div className="split-heading services-heading">
-              <div>
-                <p className="eyebrow">How we help</p>
-                <h2 id="services-title">Turn the right opportunity into progress.</h2>
-              </div>
-              <p>Get the right solution for the business or give your team the skills to make better use of the tools they already have.</p>
-            </div>
-            <div className="service-grid">
-              <article className="service-card service-card-orange" id="consulting">
-                <div className="service-icon"><Lightbulb aria-hidden="true" /><span>01</span></div>
-                <div>
-                  <p className="service-label">AI advisory &amp; solutions</p>
-                  <h3>Remove friction from the work that slows you down.</h3>
-                  <p>We help you choose, set up and embed useful AI solutions around the way your business operates.</p>
-                </div>
-                <Link href="/contact" className="service-link">Explore AI solutions <ArrowRight aria-hidden="true" /></Link>
-              </article>
-
-              <article className="service-card service-card-dark" id="training">
-                <div className="service-icon"><GraduationCap aria-hidden="true" /><span>02</span></div>
-                <div>
-                  <p className="service-label">AI training &amp; workshops</p>
-                  <h3>Give your team the confidence to use AI well.</h3>
-                  <p>Hands-on training built around your team&apos;s real work, so people leave with skills they can apply immediately.</p>
-                </div>
-                <Link href="/contact" className="service-link">Explore AI training <ArrowRight aria-hidden="true" /></Link>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="process-section" id="how-it-works" aria-labelledby="process-title">
-          <div className="shell">
-            <div className="split-heading">
-              <div>
-                <p className="eyebrow">How it works</p>
-                <h2 id="process-title">A clear path from possibility to progress.</h2>
-              </div>
-              <p>No bloated transformation program. We start with the work that matters and build from there.</p>
-            </div>
-            <div className="process-grid">
-              {process.map(({ number, icon: Icon, title, body }) => (
-                <article className="process-step" key={number}>
-                  <div className="process-step-top"><span>{number}</span><Icon aria-hidden="true" /></div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="founder-section" id="about" aria-labelledby="founder-title">
-          <div className="shell founder-grid">
-            <div className="founder-copy">
-              <p className="eyebrow">Why onram AI</p>
-              <h2 id="founder-title">Expert guidance. Useful solutions. No unnecessary complexity.</h2>
-              <p>I&apos;m Marno, founder of onram AI. I help service business owners and their teams turn AI from an overwhelming idea into a useful part of how they work.</p>
-              <Link className="text-link" href="/contact">Talk through the opportunity <ArrowRight aria-hidden="true" /></Link>
-            </div>
-            <div className="founder-photo">
-              <Image
-                src="/Marno-Brits.jpeg"
-                alt="Marno Brits, founder of onram AI"
-                fill
-                sizes="(max-width: 860px) 100vw, 32vw"
-              />
-            </div>
-            <div className="founder-proof">
-              <div><GraduationCap aria-hidden="true" /><span>Business-first, not tool-first</span></div>
-              <div><UsersRound aria-hidden="true" /><span>Hands-on and easy to understand</span></div>
-              <div><Target aria-hidden="true" /><span>Focused on lasting capability</span></div>
-              <blockquote>“AI should make work easier and people more capable. If it doesn&apos;t, it isn&apos;t the right solution.”</blockquote>
-              <p>— Marno, Founder</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="final-cta" aria-labelledby="cta-title">
-          <div className="shell final-cta-grid">
-            <div>
-              <p className="eyebrow">Your next step</p>
-              <h2 id="cta-title">Find where your business is losing time.</h2>
-              <p>Tell us what is slowing the work down. We&apos;ll help you identify where AI could create the most useful improvement.</p>
-            </div>
-            <Link className="button button-light" href="/contact">
-              Find where AI can help <ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
+      <section className="orbit-hero" id="home">
+      <canvas ref={drawOrbit} aria-hidden="true">
+      </canvas>
+      <div className="intro">
+      <p className="label">AI training &amp; implementation</p>
+      <h1>Work on what<br />
+      <em>matters most.</em>
+      </h1>
+      <p className="lead">We teach you and your team to use AI in your everyday work, so you spend less time on admin and more time running your business.</p>
+      <div className="actions">
+      <a className="btn" href="#contact">Talk to Marno <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      <a className="down" href="#services">See what we do <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      </div>
+      </div>
+      <div className="place">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/>
+      <circle cx="12" cy="9" r="3"/>
+      </svg>Kalgoorlie, Western Australia</div>
+      </section>
+      <section id="services" className="orbit-block">
+      <p className="label">What we do</p>
+      <h2>Start with a job you <em>already do.</em>
+      </h2>
+      <div className="examples" id="consulting">
+      <div className="options" aria-label="Choose an example">
+      <button type="button" aria-controls="job0" aria-current={active === 0 || undefined} onClick={() => setActive(0)}>
+      <small>01</small>Quoting<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </button>
+      <button type="button" aria-controls="job1" aria-current={active === 1 || undefined} onClick={() => setActive(1)}>
+      <small>02</small>Inbox<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </button>
+      <button type="button" aria-controls="job2" aria-current={active === 2 || undefined} onClick={() => setActive(2)}>
+      <small>03</small>Reporting<svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </button>
+      </div>
+      <div className="stories" aria-live="polite">
+      <article id="job0" hidden={active !== 0}>
+      <h3>Turn a site visit into a draft quote.</h3>
+      <p>You finish a site visit with a few voice notes, measurements and a supplier email. By the time you sit down to quote, you’re piecing the job back together.</p>
+      <p>Use AI to put the scope and materials into your quote template. It flags missing quantities and exclusions so you can check the details, set the price and send it.</p>
+      </article>
+      <article id="job1" hidden={active !== 1}>
+      <h3>See what needs a decision today.</h3>
+      <p>A customer changes a deadline halfway through a long thread. The original request is still sitting at the top of your task list.</p>
+      <p>Group the emails by job, pull out the latest commitment and draft a reply. Check the deadline against the original message before you approve it.</p>
+      </article>
+      <article id="job2" hidden={active !== 2}>
+      <h3>Write the weekly update once.</h3>
+      <p>Every Friday someone copies figures from a spreadsheet, chases updates in email and rewrites last week’s report.</p>
+      <p>Start with your usual report format. Use AI to summarise changes, link each figure to its source and list missing updates for the team to confirm.</p>
+      </article>
+      </div>
+      </div>
+      </section>
+      <section className="orbit-block" id="how-it-works">
+      <p className="label">How it works</p>
+      <h2>Learn by <em>doing.</em>
+      </h2>
+      <div className="steps" id="training">
+      <article>
+      <svg viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M5 21h38M8 17a16 16 0 0 1 32 0M15 17a9 9 0 0 1 18 0M11 27h26M17 33h14"/>
+      </svg>
+      <h3>Find</h3>
+      <p>Walk us through a typical day. Together we’ll pick one task that takes too long or keeps landing back on your desk.</p>
+      </article>
+      <article>
+      <svg viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M2 12 24 1l22 11-22 11zM2 19l22 11 22-11M2 26l22 11 22-11"/>
+      </svg>
+      <h3>Build</h3>
+      <p>Bring a real example. We’ll set up the tools together, decide what information is safe to use and check the result against your usual standard.</p>
+      </article>
+      <article>
+      <svg viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M23 38V19Q5 19 5 1Q23 1 23 19M23 31Q23 11 43 11Q43 31 23 31M5 37h37"/>
+      </svg>
+      <h3>Embed</h3>
+      <p>Your team runs the next example. We’ll turn what works into a repeatable process, with clear instructions and a person responsible for the final check.</p>
+      </article>
+      </div>
+      </section>
+      <section className="orbit-block split" id="about">
+      <div>
+      <p className="label">About ONRAM AI</p>
+      <h2>Meet <em>Marno.</em>
+      </h2>
+      <p>I’m Marno Brits, based in Kalgoorlie, Western Australia. I work with business owners and their teams to make AI useful in the middle of a busy working day.</p>
+      <p>My favourite test is simple. When the next job comes in, can your team use what we built without waiting for you?</p>
+      </div>
+      <figure>
+      <blockquote>“His guidance has been clear, practical, and tailored to my needs, making it much easier to see how AI can improve everyday tasks and workflows.”</blockquote>
+      <figcaption>Client feedback · Google review</figcaption>
+      </figure>
+      </section>
+      <section className="orbit-block" id="contact">
+      <p className="label">Let’s talk</p>
+      <h2>What’s taking up <em>your time?</em>
+      </h2>
+      <p>Tell Marno about one task you’d like to make easier.</p>
+      <div className="actions">
+      <Link className="btn" href="/contact">Send an enquiry ↗</Link>
+      <a className="email" href="tel:+61409913694">Call 0409 913 694 <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      <a className="email" href="mailto:marno@onram.ai?subject=AI%20training%20enquiry">marno@onram.ai <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      </div>
+      </section>
       </main>
-      <Footer />
-    </>
+      <footer>
+      <a className="orbit-brand" aria-label="ONRAM AI — Better Tools. Better Business. Home" href="#top">
+      </a>
+      <div className="legal">
+      <Link href="/privacy">Privacy</Link>
+      <Link href="/terms">Terms</Link>
+      </div>
+      <small>© ONRAM AI 2026</small>
+      <a href="#top">Back to top <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+      </a>
+      </footer>
+    </div>
   );
 }
