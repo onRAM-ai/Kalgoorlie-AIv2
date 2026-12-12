@@ -2,31 +2,10 @@
 
 import { openReview, track } from './events';
 import Link from 'next/link';
+import Image from 'next/image';
+import OrbitRing from './components/OrbitRing';
 import { useEffect, useRef, useState } from 'react';
 import './orbit.css';
-
-function drawOrbit(c: HTMLCanvasElement | null) {
-  if (!c) return;
-  const g=c.getContext('2d'),tau=2*Math.PI;
-  if (!g) return;
-  c.width=c.height=1600
-  g.translate(800,800);g.rotate(-.55)
-  const glow=g.createRadialGradient(0,0,200,0,0,770)
-  glow.addColorStop(0,'#ff470000');glow.addColorStop(.55,'#ff490022');glow.addColorStop(1,'#ff490000')
-  g.fillStyle=glow;g.fillRect(-800,-800,1600,1600)
-  g.globalCompositeOperation='lighter'
-  for(let i=0;i<188;i++){
-   const v=tau*i/188
-   g.beginPath()
-   for(let j=0;j<=720;j++){
-   const u=j*tau/720,b=v+u*2+.45*Math.sin(3*u),a=465+150*Math.cos(b)+45*Math.cos(3*u+v),z=182*Math.sin(b)
-   g.lineTo(a*Math.cos(u),a*Math.sin(u)*.81+z*.67)
-   }
-   g.lineWidth=1.6
-   g.strokeStyle='rgba(255,'+(46+30*Math.cos(v))+',5,'+(.34+.23*Math.sin(v))+')'
-   g.stroke()
-  }
-}
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -86,8 +65,7 @@ export default function Home() {
       </header>
       <main id="main-content">
       <section className="orbit-hero" id="home">
-      <canvas ref={drawOrbit} aria-hidden="true">
-      </canvas>
+      <OrbitRing />
       <div className="intro">
       <p className="label">AI training &amp; implementation</p>
       <h1>Work on what<br />
@@ -184,17 +162,20 @@ export default function Home() {
       </div>
       </section>
       <section className="orbit-block split" id="about">
+      <div className="portrait">
+        <Image src="/Marno-Brits.jpeg" alt="Marno Brits, founder of ONRAM AI" width={1100} height={1100} sizes="(max-width: 800px) 90vw, 38vw" />
+      </div>
       <div>
       <p className="label">About ONRAM AI</p>
       <h2>Meet <em>Marno.</em>
       </h2>
       <p>I’m Marno Brits, based in Kalgoorlie, Western Australia. I work with business owners and their teams to make AI useful in the middle of a busy working day.</p>
       <p>My favourite test is simple. When the next job comes in, can your team use what we built without waiting for you?</p>
-      </div>
       <figure>
       <blockquote>“His guidance has been clear, practical, and tailored to my needs, making it much easier to see how AI can improve everyday tasks and workflows.”</blockquote>
       <figcaption>Client feedback · Google review</figcaption>
       </figure>
+      </div>
       </section>
       <section className="orbit-block" id="contact">
       <p className="label">Let’s talk</p>
